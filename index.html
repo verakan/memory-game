@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Игра на память</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="game-container">
+        <!-- Шапка -->
+        <div class="game-header">
+            <div class="game-title">
+                <h1>Memory Game</h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Пары</span>
+                    <span class="stat-value" id="pairs-matched">0/6</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Ходы</span>
+                    <span class="stat-value" id="moves-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Время</span>
+                    <span class="stat-value" id="timer-display">00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уровни сложности -->
+        <div class="level-selector">
+            <button class="level-btn active" data-level="easy">Лёгкий</button>
+            <button class="level-btn" data-level="medium">Средний</button>
+            <button class="level-btn" data-level="hard">Сложный</button>
+        </div>
+
+        <!-- Кнопка правил -->
+        <div class="rules-toggle">
+            <button id="rules-btn" class="rules-btn">Правила игры</button>
+        </div>
+
+        <!-- Блок с правилами -->
+        <div class="rules-panel" id="rules-panel">
+            <div class="rules-content">
+                <div class="rules-header">
+                    <div class="rules-title-icon">🎯</div>
+                    <h2>Правила игры</h2>
+                    <p class="rules-subtitle">Игра на память: найди все пары!</p>
+                </div>
+                
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <div class="rule-icon-wrapper">
+                            <span class="rule-icon">🎯</span>
+                        </div>
+                        <div class="rule-text">
+                            <h3>Цель игры</h3>
+                            <p>Найдите все пары одинаковых карточек</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon-wrapper">
+                            <span class="rule-icon">👆</span>
+                        </div>
+                        <div class="rule-text">
+                            <h3>Как играть</h3>
+                            <p>Нажимайте на карточки, чтобы открыть их</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon-wrapper">
+                            <span class="rule-icon">🧠</span>
+                        </div>
+                        <div class="rule-text">
+                            <h3>Запоминайте</h3>
+                            <p>Запоминайте расположение карточек</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon-wrapper">
+                            <span class="rule-icon">✅</span>
+                        </div>
+                        <div class="rule-text">
+                            <h3>Совпадение</h3>
+                            <p>Если карточки совпадают - они остаются открытыми</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon-wrapper">
+                            <span class="rule-icon">❌</span>
+                        </div>
+                        <div class="rule-text">
+                            <h3>Несовпадение</h3>
+                            <p>Если не совпадают - они переворачиваются обратно</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon-wrapper">
+                            <span class="rule-icon">🏆</span>
+                        </div>
+                        <div class="rule-text">
+                            <h3>Победа</h3>
+                            <p>Найдите все пары за минимальное количество ходов!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon-wrapper">
+                            <span class="rule-icon">⏱️</span>
+                        </div>
+                        <div class="rule-text">
+                            <h3>Время</h3>
+                            <p>Игра засекает время вашего прохождения</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item rule-item-full">
+                        <div class="rule-icon-wrapper">
+                            <span class="rule-icon">📊</span>
+                        </div>
+                        <div class="rule-text">
+                            <h3>Уровни сложности</h3>
+                            <div class="level-info">
+                                <span class="level-badge easy"> Лёгкий: 6 пар</span>
+                                <span class="level-badge medium"> Средний: 8 пар</span>
+                                <span class="level-badge hard"> Сложный: 10 пар</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="close-rules-btn" class="close-rules-btn">
+                    <span>▶</span> Начать игру
+                </button>
+            </div>
+        </div>
+
+        <!-- Игровое поле -->
+        <div class="game-grid" id="game-grid"></div>
+
+        <!-- Футер -->
+        <div class="game-footer">
+            <div class="status-area">
+                <div class="status-message" id="status-message">Найди пару!</div>
+            </div>
+            <button id="reset-btn" class="reset-btn">
+                <span>⟳</span> Новая игра
+            </button>
+        </div>
+
+        <!-- Модальное окно победы -->
+        <div class="modal-overlay" id="victory-modal">
+            <div class="modal-content">
+                <div class="modal-icon">🏆</div>
+                <h2>Поздравляем!</h2>
+                <p>Вы нашли все пары!</p>
+                <div class="modal-stats">
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Ходы</span>
+                        <span class="modal-stat-value" id="final-moves">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Время</span>
+                        <span class="modal-stat-value" id="final-time">00:00</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Уровень</span>
+                        <span class="modal-stat-value" id="final-level">Лёгкий</span>
+                    </div>
+                </div>
+                <button id="play-again-btn" class="play-again-btn">Играть снова</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

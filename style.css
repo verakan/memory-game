@@ -1,0 +1,780 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    padding: 20px;
+    margin: 0;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 30px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.game-title h1 {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header-stats {
+    display: flex;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 16px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 2px;
+    color: #fbbf24;
+}
+
+.level-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.level-btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    border: 2px solid transparent;
+}
+
+.level-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.level-btn.active {
+    background: white;
+    color: #0f3460;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+/* ===== КНОПКА ПРАВИЛ ===== */
+.rules-toggle {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.rules-btn {
+    padding: 8px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.rules-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ===== ПАНЕЛЬ ПРАВИЛ ===== */
+.rules-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.rules-panel.show {
+    display: flex;
+}
+
+.rules-content {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 30px;
+    padding: 40px 45px;
+    max-width: 750px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.5s ease;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.rules-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.rules-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.rules-content::-webkit-scrollbar-thumb {
+    background: #4a6fa5;
+    border-radius: 10px;
+}
+
+/* Шапка правил */
+.rules-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.rules-title-icon {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.rules-content h2 {
+    color: #1a1a2e;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.rules-subtitle {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+/* Сетка правил */
+.rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* Элемент правила */
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    background: white;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.rule-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: #4a6fa5;
+}
+
+.rule-item-full {
+    grid-column: 1 / -1;
+}
+
+/* Иконка правила */
+.rule-icon-wrapper {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.rule-text {
+    flex: 1;
+}
+
+.rule-text h3 {
+    color: #1a1a2e;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.rule-text p {
+    color: #64748b;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Бейджи уровней */
+.level-info {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.level-badge {
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.level-badge.easy {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.level-badge.medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.level-badge.hard {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Кнопка закрытия */
+.close-rules-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #4a6fa5, #3d5a80);
+    color: white;
+    box-shadow: 0 8px 20px rgba(74, 111, 165, 0.3);
+}
+
+.close-rules-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(74, 111, 165, 0.4);
+}
+
+.close-rules-btn span {
+    font-size: 0.8rem;
+}
+
+/* ===== ИГРОВОЕ ПОЛЕ ===== */
+.game-grid {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+/* ===== КАРТОЧКИ ===== */
+.card {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 3rem;
+    font-family: 'Arial', sans-serif;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    border: 3px solid #e2e8f0;
+    position: relative;
+}
+
+.card.size-small {
+    font-size: 2rem;
+}
+.card.size-medium {
+    font-size: 2.6rem;
+}
+.card.size-large {
+    font-size: 3.2rem;
+}
+
+.card.hidden {
+    background: linear-gradient(145deg, #4a6fa5, #3d5a80);
+    color: transparent;
+    border: 3px solid #5a7fa5;
+    box-shadow: 0 8px 0 #2c3e50, 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card.hidden::before {
+    content: "?";
+    position: absolute;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 3.5rem;
+    font-weight: 900;
+}
+
+.card.hidden:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 0 #2c3e50, 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.card:not(.hidden):not(.matched) {
+    background: linear-gradient(145deg, #fef9c3, #fde68a);
+    border: 3px solid #f59e0b;
+    color: #1a1a2e;
+    box-shadow: 0 8px 0 #ca8a04, 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card:not(.hidden):not(.matched)::before {
+    display: none;
+}
+
+.card.matched {
+    background: linear-gradient(145deg, #86efac, #4ade80);
+    border: 3px solid #22c55e;
+    color: #166534;
+    box-shadow: 0 0 0 3px #22c55e, 0 8px 0 #15803d, 0 10px 20px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+    cursor: default;
+    pointer-events: none;
+}
+
+.card.matched::before {
+    display: none;
+}
+
+.card.appear {
+    animation: cardAppear 0.3s ease forwards;
+    opacity: 0;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===== ФУТЕР ===== */
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.status-area {
+    flex: 1;
+}
+
+.status-message {
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reset-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    color: #0f3460;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.reset-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.reset-btn:active {
+    transform: translateY(0px);
+}
+
+.reset-btn span {
+    font-size: 1.2rem;
+}
+
+/* ===== БЛОКИРОВКА ===== */
+.game-grid.blocked .card:not(.matched) {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.game-grid.blocked .card.hidden:hover {
+    transform: none;
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 30px;
+    padding: 40px 50px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    animation: slideUp 0.5s ease;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-icon {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.modal-content h2 {
+    color: #1e293b;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.modal-content p {
+    color: #64748b;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.modal-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 25px 0;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 16px;
+}
+
+.modal-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.modal-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 4px;
+}
+
+.play-again-btn {
+    padding: 14px 40px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #4a6fa5, #3d5a80);
+    color: white;
+    box-shadow: 0 8px 20px rgba(74, 111, 165, 0.4);
+    width: 100%;
+}
+
+.play-again-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(74, 111, 165, 0.5);
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;
+    }
+    .game-title h1 {
+        font-size: 1.5rem;
+    }
+    .header-stats {
+        gap: 15px;
+        padding: 8px 15px;
+    }
+    .stat-value {
+        font-size: 1.1rem;
+    }
+    .level-btn {
+        padding: 8px 18px;
+        font-size: 0.85rem;
+    }
+    .rules-content {
+        padding: 30px 25px;
+    }
+    .rules-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .rules-content h2 {
+        font-size: 1.8rem;
+    }
+    .rule-item {
+        padding: 15px;
+    }
+    .rule-icon-wrapper {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    .card {
+        font-size: 2.2rem;
+    }
+    .card.size-small {
+        font-size: 1.6rem;
+    }
+    .card.size-medium {
+        font-size: 2.0rem;
+    }
+    .card.size-large {
+        font-size: 2.4rem;
+    }
+    .card.hidden::before {
+        font-size: 2.5rem;
+    }
+    .game-footer {
+        flex-direction: column;
+    }
+    .reset-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .modal-content {
+        padding: 30px 25px;
+    }
+    .modal-stats {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .level-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .level-badge {
+        display: inline-block;
+        width: fit-content;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 15px;
+    }
+    .game-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .game-title h1 {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+    .header-stats {
+        justify-content: space-around;
+        gap: 10px;
+        padding: 8px 12px;
+    }
+    .stat-value {
+        font-size: 1rem;
+    }
+    .stat-label {
+        font-size: 0.6rem;
+    }
+    .level-selector {
+        gap: 6px;
+    }
+    .level-btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+        flex: 1;
+    }
+    .rules-content {
+        padding: 20px 16px;
+    }
+    .rules-content h2 {
+        font-size: 1.5rem;
+    }
+    .rules-title-icon {
+        font-size: 2.5rem;
+    }
+    .rule-item {
+        padding: 12px;
+        gap: 12px;
+    }
+    .rule-icon-wrapper {
+        width: 38px;
+        height: 38px;
+        font-size: 1.1rem;
+    }
+    .rule-text h3 {
+        font-size: 0.85rem;
+    }
+    .rule-text p {
+        font-size: 0.8rem;
+    }
+    .game-grid {
+        gap: 8px;
+    }
+    .card {
+        font-size: 1.8rem;
+    }
+    .card.size-small {
+        font-size: 1.2rem;
+    }
+    .card.size-medium {
+        font-size: 1.5rem;
+    }
+    .card.size-large {
+        font-size: 1.8rem;
+    }
+    .card.hidden::before {
+        font-size: 2rem;
+    }
+    .status-message {
+        font-size: 0.85rem;
+        padding: 8px 15px;
+        min-height: 38px;
+    }
+    .reset-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    .modal-content {
+        padding: 25px 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.5rem;
+    }
+    .modal-stat-value {
+        font-size: 1.2rem;
+    }
+    .modal-icon {
+        font-size: 2.5rem;
+    }
+    .level-badge {
+        font-size: 0.7rem;
+        padding: 3px 10px;
+    }
+}
